@@ -95,6 +95,11 @@ Future<VM2<String, String>> _makeRealProfileTask(
   MakeRealProfileState data,
 ) async {
   final rawConfig = Map.from(data.rawConfig);
+  if (!sniEnabled) {
+    rawConfig.remove('sni-mimic');
+    rawConfig.remove('sni-mitm');
+    rawConfig.remove('cealing-rules');
+  }
   final realPatchConfig = data.realPatchConfig;
   final profilesPath = data.profilesPath;
   final profileId = data.profileId;
@@ -191,15 +196,19 @@ Future<VM2<String, String>> _makeRealProfileTask(
   for (final host in realPatchConfig.hosts.entries) {
     rawConfig['hosts'][host.key] = host.value.splitByMultipleSeparators;
   }
-  // Sheas-Cealer style SNI mimic / cert-MITM (parsed by the mihomo core)
-  if (realPatchConfig.sniMimic.isNotEmpty) {
-    rawConfig['sni-mimic'] = realPatchConfig.sniMimic;
+  // Sheas-Cealer style SNI mimic / cert-MITM and Cealing-Host native rules
+  // are parsed by the mihomo core. This bridge is Windows-only in this build.
+  if (sniEnabled) {
+    if (realPatchConfig.sniMimic.isNotEmpty) {
+      rawConfig['sni-mimic'] = realPatchConfig.sniMimic;
+    }
+    // Cealing-Host native rules: [domains, fakeSNI, ip] triples that fake the
+    // SNI and pin the destination at the same time.
+    if (realPatchConfig.cealingRules.isNotEmpty) {
+      rawConfig['cealing-rules'] = realPatchConfig.cealingRules;
+    }
   }
-  // Cealing-Host native rules: [domains, fakeSNI, ip] triples that fake the
-  // SNI and pin the destination at the same time.
-  if (realPatchConfig.cealingRules.isNotEmpty) {
-    rawConfig['cealing-rules'] = realPatchConfig.cealingRules;
-  }
+  normalizeTurnProxies(rawConfig);
   if (rawConfig['dns'] == null) {
     rawConfig['dns'] = {};
   }
