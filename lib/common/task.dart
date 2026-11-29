@@ -95,6 +95,10 @@ Future<VM2<String, String>> _makeRealProfileTask(
   MakeRealProfileState data,
 ) async {
   final rawConfig = Map.from(data.rawConfig);
+  if (!sniEnabled) {
+    rawConfig.remove('sni-mimic');
+    rawConfig.remove('sni-mitm');
+  }
   final realPatchConfig = data.realPatchConfig;
   final profilesPath = data.profilesPath;
   final profileId = data.profileId;
@@ -192,12 +196,16 @@ Future<VM2<String, String>> _makeRealProfileTask(
     rawConfig['hosts'][host.key] = host.value.splitByMultipleSeparators;
   }
   // Sheas-Cealer style SNI mimic / cert-MITM (parsed by the mihomo core)
-  if (realPatchConfig.sniMimic.isNotEmpty) {
-    rawConfig['sni-mimic'] = realPatchConfig.sniMimic;
+  // This bridge is Windows-only in the 0.8.94 baseline.
+  if (sniEnabled) {
+    if (realPatchConfig.sniMimic.isNotEmpty) {
+      rawConfig['sni-mimic'] = realPatchConfig.sniMimic;
+    }
+    if (realPatchConfig.sniMitm) {
+      rawConfig['sni-mitm'] = true;
+    }
   }
-  if (realPatchConfig.sniMitm) {
-    rawConfig['sni-mitm'] = true;
-  }
+  normalizeTurnProxies(rawConfig);
   if (rawConfig['dns'] == null) {
     rawConfig['dns'] = {};
   }
