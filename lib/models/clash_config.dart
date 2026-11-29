@@ -268,6 +268,7 @@ const customProxyTypes = [
   'tailscale',
   'zerotier',
   'easytier',
+  'turn',
 ];
 
 /// The standard methods of sing-shadowsocks2, which mihomo's ss adapter
@@ -417,7 +418,8 @@ extension CustomProxyExt on CustomProxy {
     'tuic' ||
     'shadowquic' ||
     'gost-relay' ||
-    'trusttunnel' => const {'server', 'port'},
+    'trusttunnel' ||
+    'turn' => const {'server', 'port'},
     _ => const {},
   };
 
@@ -450,7 +452,8 @@ extension CustomProxyExt on CustomProxy {
     'shadowquic' ||
     'trusttunnel' ||
     'gost-relay' ||
-    'openvpn' => const [ProxyField.username, ProxyField.password],
+    'openvpn' ||
+    'turn' => const [ProxyField.username, ProxyField.password],
     _ => const [],
   };
 

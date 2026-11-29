@@ -348,6 +348,7 @@ const _proxyTypes = [
   'openvpn',
   'tailscale',
   'zerotier',
+  'turn',
   'direct',
   'dns',
   'reject',
@@ -991,6 +992,13 @@ const _proxyVariants = <String, Map<String, YamlSchema>>{
     'certificate': _str,
     'private-key': _str,
     'headers': YamlSchema.dict(_str),
+  },
+  'turn': {
+    ..._server,
+    'udp': _bool,
+    ..._tcpDial,
+    'username': _str,
+    'password': _str,
   },
   'snell': {
     ..._server,
