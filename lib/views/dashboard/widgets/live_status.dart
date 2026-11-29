@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/core/core.dart';
@@ -245,10 +244,10 @@ class _LiveStatusPill extends StatelessWidget {
           AppGlyphs.checkCircle,
           fill: 1,
         ),
-        UpdateStatus(
-          download: UpdateDownloading(:final received, :final total),
-        ) =>
-          _PillProgressRing(value: total > 0 ? received / total : null),
+        UpdateStatus(download: UpdateDownloading()) => const GlyphIcon(
+          AppGlyphs.cloudDownload,
+          fill: 1,
+        ),
         MitmConsentStatus() => const GlyphIcon(AppGlyphs.puzzle, fill: 1),
       },
     );
@@ -299,50 +298,4 @@ class _LiveStatusPill extends StatelessWidget {
             ),
     );
   }
-}
-
-class _PillProgressRing extends StatelessWidget {
-  const _PillProgressRing({required this.value});
-
-  final double? value;
-
-  @override
-  Widget build(BuildContext context) {
-    final color = IconTheme.of(context).color ?? context.colorScheme.onPrimary;
-    return CustomPaint(
-      painter: _RingPainter(value: value ?? 0, color: color),
-    );
-  }
-}
-
-class _RingPainter extends CustomPainter {
-  const _RingPainter({required this.value, required this.color});
-
-  final double value;
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final stroke = size.shortestSide * 0.14;
-    final rect = (Offset.zero & size).deflate(stroke / 2 + 1);
-    final paint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = stroke
-      ..strokeCap = StrokeCap.round
-      ..color = color.withValues(alpha: 0.3);
-    canvas.drawOval(rect, paint);
-    if (value > 0) {
-      canvas.drawArc(
-        rect,
-        -math.pi / 2,
-        math.pi * 2 * value.clamp(0, 1),
-        false,
-        paint..color = color,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_RingPainter oldDelegate) =>
-      oldDelegate.value != value || oldDelegate.color != color;
 }
