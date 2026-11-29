@@ -160,6 +160,10 @@ Future<RealProfile> makeRealProfileTask(MakeRealProfileState data) async {
 
 Future<RealProfile> _makeRealProfileTask(MakeRealProfileState data) async {
   final rawConfig = Map.from(data.rawConfig);
+  if (!sniEnabled) {
+    rawConfig.remove('sni-mimic');
+    rawConfig.remove('cealing-rules');
+  }
   final realPatchConfig = data.realPatchConfig;
   final profilesPath = data.profilesPath;
   final profileId = data.profileId;
@@ -267,6 +271,14 @@ Future<RealProfile> _makeRealProfileTask(MakeRealProfileState data) async {
   rawConfig['tun'] = tun;
   rawConfig['geo-auto-update'] = realPatchConfig.geoAutoUpdate;
   rawConfig['geo-update-interval'] = realPatchConfig.geoUpdateInterval;
+  if (sniEnabled) {
+    if (realPatchConfig.sniMimic.isNotEmpty) {
+      rawConfig['sni-mimic'] = realPatchConfig.sniMimic;
+    }
+    if (realPatchConfig.cealingRules.isNotEmpty) {
+      rawConfig['cealing-rules'] = realPatchConfig.cealingRules;
+    }
+  }
   final snifferOverride = overrides.sniffer.overrideJson(
     overrides.snifferOverrideKeys,
   );

@@ -2194,6 +2194,10 @@ abstract class PatchClashConfig with _$PatchClashConfig {
     ExternalControllerStatus externalController,
     @Default('') String secret,
     @Default({}) Map<String, String> hosts,
+    @Default({}) @JsonKey(name: 'sni-mimic') Map<String, String> sniMimic,
+    @Default(<Object?>[])
+    @JsonKey(name: 'cealing-rules')
+    List<Object?> cealingRules,
     @Default(true) @JsonKey(name: 'geo-auto-update') bool geoAutoUpdate,
     @Default(24) @JsonKey(name: 'geo-update-interval') int geoUpdateInterval,
     @Default(defaultTestUrl) @JsonKey(name: 'test-url') String testUrl,

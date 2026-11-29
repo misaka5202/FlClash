@@ -5,6 +5,7 @@ import 'package:fl_clash/l10n/l10n.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/mitm.dart';
 import 'package:fl_clash/providers/providers.dart';
+import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/views/config/on_demand.dart';
 import 'package:fl_clash/views/config/override.dart';
 import 'package:fl_clash/views/config/user_agents.dart';
@@ -13,6 +14,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+part 'general/cealing.dart';
 part 'general/overrides.dart';
 part 'general/port_form.dart';
 
@@ -371,6 +373,11 @@ class GeneralView extends ConsumerWidget {
   List<Widget> _coreItems() {
     return [
       const HostsItem(key: ValueKey(#hosts)),
+      if (sniEnabled) ...const [
+        SniMimicItem(),
+        SniMimicImportItem(),
+        CealingRulesItem(),
+      ],
       ConfigToggleItem(
         key: const ValueKey(#appendSystemDns),
         title: (l) => l.appendSystemDns,

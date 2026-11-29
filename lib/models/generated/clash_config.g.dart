@@ -935,6 +935,13 @@ _PatchClashConfig _$PatchClashConfigFromJson(Map<String, dynamic> json) =>
             (k, e) => MapEntry(k, e as String),
           ) ??
           const {},
+      sniMimic:
+          (json['sni-mimic'] as Map<String, dynamic>?)?.map(
+            (k, e) => MapEntry(k, e as String),
+          ) ??
+          const {},
+      cealingRules:
+          json['cealing-rules'] as List<dynamic>? ?? const <Object?>[],
       geoAutoUpdate: json['geo-auto-update'] as bool? ?? true,
       geoUpdateInterval: (json['geo-update-interval'] as num?)?.toInt() ?? 24,
       testUrl: json['test-url'] as String? ?? defaultTestUrl,
@@ -983,6 +990,8 @@ Map<String, dynamic> _$PatchClashConfigToJson(_PatchClashConfig instance) =>
           _$ExternalControllerStatusEnumMap[instance.externalController]!,
       'secret': instance.secret,
       'hosts': instance.hosts,
+      'sni-mimic': instance.sniMimic,
+      'cealing-rules': instance.cealingRules,
       'geo-auto-update': instance.geoAutoUpdate,
       'geo-update-interval': instance.geoUpdateInterval,
       'test-url': instance.testUrl,

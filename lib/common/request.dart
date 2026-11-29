@@ -105,6 +105,19 @@ class Request {
     }
   }
 
+  /// Fetches a Cealing-Host rule document; other platforms return null.
+  Future<String?> getCealingRulesText(String url) async {
+    if (!sniEnabled || url.isEmpty) {
+      return null;
+    }
+    try {
+      final response = await getTextResponseForUrl(url);
+      return response.data;
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// Null when this build is current; throws when GitHub cannot be asked.
   Future<Map<String, dynamic>?> checkForUpdate() async {
     final release = await latestRelease();
