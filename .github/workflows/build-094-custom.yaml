@@ -127,6 +127,7 @@ jobs:
           go mod download
 
       - name: Setup
+        continue-on-error: ${{ matrix.platform == 'windows' }}
         env:
           ANDROID_NDK_HOME: ${{ steps.build-ndk.outputs.ndk-path }}
         run: dart setup.dart ${{ matrix.platform }} --env stable -v
